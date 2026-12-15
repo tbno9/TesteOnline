@@ -37,6 +37,9 @@ public class SecurityConfig {
                 .requestMatchers(HttpMethod.POST, "/api/auth/login").permitAll()
                 .requestMatchers("/api/auth/eu").authenticated()
                 .requestMatchers(HttpMethod.GET, "/api/teste").hasAnyRole("PROFESOR", "STUDENT")
+                // rezolvarea testelor: doar studentii
+                .requestMatchers(HttpMethod.POST, "/api/teste/*/incercari", "/api/incercari/*/trimite").hasRole("STUDENT")
+                .requestMatchers(HttpMethod.GET, "/api/incercari/mele").hasRole("STUDENT")
                 .anyRequest().hasRole("PROFESOR"))
             .oauth2ResourceServer(rs -> rs
                 .jwt(jwt -> jwt.jwtAuthenticationConverter(jwtConverter))
