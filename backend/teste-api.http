@@ -141,3 +141,85 @@ Authorization: Bearer {{tokenStudent}}
 Content-Type: application/json
 
 { "titlu": "X", "domeniu": "Y", "durataMinute": 10 }
+
+
+### ---------- REZOLVARE TEST (ruleaza intai LOGIN profesor si LOGIN student) ----------
+
+### Profesor: test nou pentru rezolvare -> 201 (id-ul se salveaza in {{testRez}})
+POST http://localhost:8080/api/teste
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "titlu": "Test de rezolvat", "domeniu": "Programare", "durataMinute": 10 }
+
+> {% client.global.set("testRez", response.body.id); %}
+
+### Profesor: o intrebare de 2 puncte -> 201 (id-urile variantelor se salveaza)
+POST http://localhost:8080/api/teste/{{testRez}}/intrebari
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "text": "Ce cuvant cheie creeaza un obiect?",
+  "punctaj": 2,
+  "variante": [
+    { "text": "new", "corecta": true },
+    { "text": "create", "corecta": false }
+  ]
+}
+
+> {% client.global.set("variantaCorecta", response.body.variante[0].id); %}
+
+### EROARE 403: profesorul nu poate porni un test
+POST http://localhost:8080/api/teste/{{testRez}}/incercari
+Authorization: Bearer {{token}}
+
+### Student: porneste testul -> 201 (intrebarile NU contin "corecta")
+POST http://localhost:8080/api/teste/{{testRez}}/incercari
+Authorization: Bearer {{tokenStudent}}
+
+> {% client.global.set("incercare", response.body.incercareId); %}
+
+### EROARE 400: lipseste variantaIds (@NotNull)
+POST http://localhost:8080/api/incercari/{{incercare}}/trimite
+Authorization: Bearer {{tokenStudent}}
+Content-Type: application/json
+
+{ }
+
+### EROARE 400: varianta care nu e din acest test
+POST http://localhost:8080/api/incercari/{{incercare}}/trimite
+Authorization: Bearer {{tokenStudent}}
+Content-Type: application/json
+
+{ "variantaIds": [999999] }
+
+### Student: trimite raspunsul corect -> 200, scor 2 din punctajMaxim 2
+POST http://localhost:8080/api/incercari/{{incercare}}/trimite
+Authorization: Bearer {{tokenStudent}}
+Content-Type: application/json
+
+{ "variantaIds": [{{variantaCorecta}}] }
+
+### EROARE 409: a doua trimitere
+POST http://localhost:8080/api/incercari/{{incercare}}/trimite
+Authorization: Bearer {{tokenStudent}}
+Content-Type: application/json
+
+{ "variantaIds": [] }
+
+### Student: istoricul meu -> 200
+GET http://localhost:8080/api/incercari/mele
+Authorization: Bearer {{tokenStudent}}
+
+### EROARE 403: studentul nu vede rezultatele tuturor
+GET http://localhost:8080/api/teste/{{testRez}}/incercari
+Authorization: Bearer {{tokenStudent}}
+
+### Profesor: rezultatele testului -> 200
+GET http://localhost:8080/api/teste/{{testRez}}/incercari
+Authorization: Bearer {{token}}
+
+### EROARE 409: testul rezolvat nu mai poate fi sters
+DELETE http://localhost:8080/api/teste/{{testRez}}
+Authorization: Bearer {{token}}

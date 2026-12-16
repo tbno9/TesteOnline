@@ -24,6 +24,10 @@ Parolele sunt salvate in baza de date criptate (BCrypt), nu in clar.
 | `GET /api/teste/{id}` (test cu raspunsurile corecte) | interzis | interzis | permis |
 | creare / modificare / stergere teste | interzis | interzis | permis |
 | creare / modificare / stergere intrebari | interzis | interzis | permis |
+| `POST /api/teste/{id}/incercari` (pornire test, fara raspunsurile corecte) | interzis | permis | interzis |
+| `POST /api/incercari/{id}/trimite` (trimitere raspunsuri, doar la incercarea proprie) | interzis | permis | interzis |
+| `GET /api/incercari/mele` (istoricul propriu) | interzis | permis | interzis |
+| `GET /api/teste/{id}/incercari` (rezultatele studentilor la un test) | interzis | interzis | permis |
 
 ## Pasii
 
@@ -48,3 +52,4 @@ Parolele sunt salvate in baza de date criptate (BCrypt), nu in clar.
 
 In `backend/teste-api.http`: rulezi intai `LOGIN profesor` (tokenul se salveaza singur),
 apoi celelalte cereri. Blocul `STUDENT` arata ce primeste un student (200 la lista, 403 in rest).
+Blocul `REZOLVARE TEST` arata tot drumul: profesorul face un test, studentul il rezolva, profesorul vede rezultatul.
