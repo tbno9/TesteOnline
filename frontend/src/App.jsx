@@ -1,6 +1,9 @@
 import { useState } from 'react'
 import { BrowserRouter, Routes, Route, Navigate, Link } from 'react-router'
 import Login from './pages/Login.jsx'
+import ListaTeste from './pages/ListaTeste.jsx'
+import Rezolvare from './pages/Rezolvare.jsx'
+import Istoric from './pages/Istoric.jsx'
 
 function utilizatorSalvat() {
   const u = localStorage.getItem('utilizator')
@@ -28,7 +31,9 @@ export default function App() {
       </nav>
       <main>
         <Routes>
-          <Route path="/" element={<p>Lista testelor vine la pasul 3.</p>} />
+          <Route path="/" element={<ListaTeste utilizator={utilizator} />} />
+          <Route path="/incercari/:id" element={<Rezolvare />} />
+          <Route path="/istoric" element={<Istoric />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </main>
