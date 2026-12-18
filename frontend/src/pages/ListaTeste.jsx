@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { useNavigate } from 'react-router'
+import { Link, useNavigate } from 'react-router'
 import { api } from '../api.js'
 
 export default function ListaTeste({ utilizator }) {
@@ -29,6 +29,7 @@ export default function ListaTeste({ utilizator }) {
   return (
     <section>
       <h1>Teste</h1>
+      {utilizator.rol === 'PROFESOR' && <Link to="/teste/nou">+ Test nou</Link>}
       <input type="search" placeholder="Caută după titlu" aria-label="Caută după titlu"
              value={cautare} onChange={e => setCautare(e.target.value)} />
       {eroare && <p role="alert">{eroare}</p>}
@@ -43,7 +44,11 @@ export default function ListaTeste({ utilizator }) {
               <td>{t.domeniu}</td>
               <td>{t.durataMinute} min</td>
               <td>{t.autorNume}</td>
-              <td>{utilizator.rol === 'STUDENT' && <button onClick={() => incepe(t)}>Începe</button>}</td>
+              <td>
+                {utilizator.rol === 'STUDENT'
+                  ? <button onClick={() => incepe(t)}>Începe</button>
+                  : <><Link to={`/teste/${t.id}`}>Editează</Link> <Link to={`/teste/${t.id}/rezultate`}>Rezultate</Link></>}
+              </td>
             </tr>
           ))}
         </tbody>
