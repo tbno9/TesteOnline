@@ -1,0 +1,81 @@
+/* Stiluri pe elemente (fara clase), ca sa nu modificam paginile JSX. */
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  line-height: 1.5;
+  color: #222;
+  background: #f5f6f8;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  padding: 0.75rem 1rem;
+  background: #1f3a5f;
+  color: #fff;
+}
+nav a { color: #fff; font-weight: 600; }
+nav span { margin-left: auto; opacity: 0.85; }
+
+main {
+  max-width: 900px;
+  margin: 1rem auto;
+  padding: 1rem;
+  background: #fff;
+  border-radius: 8px;
+}
+
+a { color: #1f5fa8; }
+
+/* campurile de formular: eticheta deasupra, input pe toata latimea */
+label { display: block; margin: 0.5rem 0; }
+input:not([type="checkbox"]), textarea {
+  display: block;
+  width: 100%;
+  margin-top: 0.25rem;
+  padding: 0.5rem;
+  font: inherit;
+  border: 1px solid #bbb;
+  border-radius: 4px;
+}
+/* label cu checkbox: pe un rand, checkbox-ul langa text */
+label:has(> input[type="checkbox"]) { display: flex; gap: 0.5rem; align-items: center; }
+
+button {
+  padding: 0.5rem 1rem;
+  font: inherit;
+  color: #fff;
+  background: #1f5fa8;
+  border: 0;
+  border-radius: 4px;
+  cursor: pointer;
+}
+button:hover { background: #174a85; }
+button:disabled { background: #999; cursor: default; }
+
+fieldset {
+  margin: 1rem 0;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+}
+
+table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+th, td { padding: 0.5rem; text-align: left; border-bottom: 1px solid #ddd; }
+th { background: #eef1f5; }
+
+[role="alert"] { color: #b00020; font-weight: 600; }
+
+/* ecrane mici (telefon) */
+@media (max-width: 600px) {
+  main { margin: 0; border-radius: 0; }
+  nav span { margin-left: 0; width: 100%; }
+  /* tabelul se deruleaza pe orizontala in loc sa iasa din ecran */
+  table { display: block; overflow-x: auto; white-space: nowrap; }
+  button { width: 100%; margin-top: 0.5rem; }
+  td button { width: auto; margin-top: 0; }
+}

@@ -33,7 +33,7 @@ Parolele sunt salvate in baza de date criptate (BCrypt), nu in clar.
 
 1. Login: `POST /api/auth/login` cu email si parola. Raspunsul contine tokenul.
 2. La fiecare cerere se trimite header-ul `Authorization: Bearer <token>`.
-3. Tokenul e valabil 1 ora. Dupa aceea se face login din nou.
+3. Tokenul e valabil 4 ore (destul cat sa nu expire in timpul unui test). Dupa aceea se face login din nou.
 4. Autorul unui test nou este cel logat (luat din token).
 
 ## Erori
