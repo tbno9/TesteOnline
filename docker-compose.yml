@@ -1,0 +1,33 @@
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: teste
+      POSTGRES_PASSWORD: ${PAROLA_DB:?lipseste PAROLA_DB in .env}
+    volumes:
+      - date-db:/var/lib/postgresql/data   # datele raman dupa oprirea containerului
+    healthcheck:
+      test: pg_isready -U postgres
+      interval: 5s
+      retries: 10
+
+  backend:
+    build: ./backend
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/teste
+      PAROLA_DB: ${PAROLA_DB}
+      JWT_SECRET: ${JWT_SECRET:?lipseste JWT_SECRET in .env}
+      TZ: Europe/Bucharest   # ora corecta pentru durata testelor
+    depends_on:
+      db:
+        condition: service_healthy   # backend-ul porneste dupa ce baza raspunde
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+
+volumes:
+  date-db:
