@@ -40,5 +40,6 @@ jobs:
       - name: Teste
         env:
           PAROLA_DB: ci-parola
+          JWT_SECRET: ci-cheie-de-unica-folosinta-minim-32-caractere # doar pentru teste, nu e un secret real
         # mvnw nu are bitul de executie in git (commit facut pe Windows)
         run: chmod +x mvnw && ./mvnw -B test

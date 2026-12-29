@@ -1,2 +1,4 @@
 .idea/
 *.pdf
+# parolele reale; modelul e .env.example
+.env
