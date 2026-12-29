@@ -28,6 +28,7 @@ Parolele sunt salvate in baza de date criptate (BCrypt), nu in clar.
 | `POST /api/incercari/{id}/trimite` (trimitere raspunsuri, doar la incercarea proprie) | interzis | permis | interzis |
 | `GET /api/incercari/mele` (istoricul propriu) | interzis | permis | interzis |
 | `GET /api/teste/{id}/incercari` (rezultatele studentilor la un test) | interzis | interzis | permis |
+| `GET /api/teste/{id}/incercari/live` (flux SSE: rezultatele noi apar pe loc) | interzis | interzis | permis |
 
 ## Pasii
 

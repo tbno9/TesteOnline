@@ -1,5 +1,6 @@
 package ro.ubm.paw.testeonline.security;
 
+import jakarta.servlet.DispatcherType;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -31,6 +32,8 @@ public class SecurityConfig {
                                            ProblemDetailSecurityHandler erori) throws Exception {
         http
             .authorizeHttpRequests(auth -> auth
+                // continuarea unei cereri SSE care a trecut deja de verificare (nu deschide acces nou)
+                .dispatcherTypeMatchers(DispatcherType.ASYNC).permitAll()
                 .requestMatchers("/error").permitAll()
                 // documentatia API e publica; endpoint-urile raman protejate de regulile de mai jos
                 .requestMatchers("/swagger-ui.html", "/swagger-ui/**", "/v3/api-docs/**").permitAll()
