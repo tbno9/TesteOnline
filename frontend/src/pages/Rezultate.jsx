@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useParams } from 'react-router'
-import { api } from '../api.js'
+import { api, asculta } from '../api.js'
 
 const data = d => new Date(d).toLocaleString('ro-RO')
 
@@ -14,12 +14,26 @@ export default function Rezultate() {
     api(id ? `/teste/${id}/incercari` : '/incercari/mele').then(setRezultate).catch(e => setEroare(e.message))
   }, [id])
 
+  const [faraLive, setFaraLive] = useState(false)
+
+  useEffect(() => {
+    if (!id) return // istoricul studentului nu are nevoie de live
+    const oprire = new AbortController()
+    asculta(`/teste/${id}/incercari/live`,
+      // randul nou apare primul; daca studentul era deja in tabel ("în lucru"), randul vechi e inlocuit
+      r => setRezultate(lista => [r, ...(lista ?? []).filter(x => x.incercareId !== r.incercareId)]),
+      oprire.signal)
+      .catch(e => e.name !== 'AbortError' && setFaraLive(true))
+    return () => oprire.abort() // iesirea din pagina inchide conexiunea
+  }, [id])
+
   if (eroare) return <p role="alert">{eroare}</p>
   if (!rezultate) return <p>Se încarcă...</p>
 
   return (
     <section>
       <h1>{id ? 'Rezultatele testului' : 'Istoricul meu'}</h1>
+      {faraLive && <p role="alert">Actualizarea automată nu merge; reîncarcă pagina.</p>}
       {rezultate.length === 0
         ? <p>{id ? 'Niciun student nu a rezolvat încă testul.' : 'Nu ai rezolvat încă niciun test.'}</p>
         : (
