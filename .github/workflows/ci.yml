@@ -1,0 +1,44 @@
+# Ruleaza testele backend-ului la fiecare push si pull request.
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  teste:
+    runs-on: ubuntu-latest
+
+    # PostgreSQL temporar, doar pentru teste; Flyway creeaza schema si conturile de test
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_DB: teste
+          POSTGRES_PASSWORD: ci-parola # baza de unica folosinta din CI, nu e un secret real
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+
+    defaults:
+      run:
+        working-directory: backend
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: maven
+
+      - name: Teste
+        env:
+          PAROLA_DB: ci-parola
+        # mvnw nu are bitul de executie in git (commit facut pe Windows)
+        run: chmod +x mvnw && ./mvnw -B test
